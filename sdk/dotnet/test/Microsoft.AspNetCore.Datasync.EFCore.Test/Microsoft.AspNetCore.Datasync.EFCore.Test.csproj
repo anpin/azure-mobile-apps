@@ -2,14 +2,16 @@
 
 	<PropertyGroup>
 		<LangVersion>10.0</LangVersion>
-		<TargetFramework>net6.0</TargetFramework>
+		<TargetFrameworks>net6.0;net10.0</TargetFrameworks>
+		<ServerFrameworkPackageVersion Condition="'$(TargetFramework)' == 'net10.0'">10.0.15</ServerFrameworkPackageVersion>
+		<ServerFrameworkPackageVersion Condition="'$(ServerFrameworkPackageVersion)' == ''">6.0.13</ServerFrameworkPackageVersion>
 		<IncludeBuildOutput>false</IncludeBuildOutput>
 		<IsPackable>false</IsPackable>
 		<ImplicitUsings>true</ImplicitUsings>
 	</PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="6.0.13" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="$(ServerFrameworkPackageVersion)" />
 		<PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.7.2" />
 		<PackageReference Include="xunit" Version="2.5.0" />
 		<PackageReference Include="Xunit.Combinatorial" Version="1.6.24" />

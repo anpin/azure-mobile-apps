@@ -87,6 +87,10 @@ internal class MovieDbContext : DbContext
             // We use the STRFTIME ISO8601 timestamp so that we can get ms precision.
             // Using CURRENT_TIMESTAMP does not have the required resolution for rapid tests.
             prop.SetDefaultValueSql("STRFTIME('%Y%m%dT%H%M%f', 'NOW')");
+#if NET10_0_OR_GREATER
+            builder.Entity(prop.DeclaringType.ClrType)
+                .ToTable(table => table.UseSqlReturningClause(false));
+#endif
         }
     }
 

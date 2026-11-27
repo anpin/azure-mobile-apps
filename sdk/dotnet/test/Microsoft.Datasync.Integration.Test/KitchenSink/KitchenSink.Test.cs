@@ -78,7 +78,7 @@ public class KitchenSink_Tests : BaseOperationTest
     public async Task KS3_DeferredTableDefinition()
     {
         var filename = Path.GetTempFileName();
-        var connectionString = new UriBuilder(filename) { Query = "?mode=rwc" }.Uri.ToString();
+        var connectionString = new UriBuilder(new Uri(filename, UriKind.Absolute)) { Query = "?mode=rwc" }.Uri.ToString();
         var store = new OfflineSQLiteStore(connectionString);
         var client = GetMovieClient(store: store);
 

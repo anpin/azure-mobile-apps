@@ -57,6 +57,10 @@ internal static class SqliteExtensions
         {
             property.SetValueConverter(new SqliteTimestampConverter());
             property.SetDefaultValueSql("STRFTIME('%Y-%m-%d %H:%M:%f', 'NOW')");
+#if NET10_0_OR_GREATER
+            builder.Entity(property.DeclaringType.ClrType)
+                .ToTable(table => table.UseSqlReturningClause(false));
+#endif
         }
     }
 }

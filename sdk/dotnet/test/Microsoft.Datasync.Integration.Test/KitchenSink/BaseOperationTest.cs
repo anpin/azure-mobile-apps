@@ -26,7 +26,7 @@ public abstract class BaseOperationTest : BaseTest, IDisposable
         if (useFile)
         {
             filename = Path.GetTempFileName();
-            connectionString = new UriBuilder(filename) { Query = "?mode=rwc" }.Uri.ToString();
+            connectionString = new UriBuilder(new Uri(filename, UriKind.Absolute)) { Query = "?mode=rwc" }.Uri.ToString();
         }
         else
         {
